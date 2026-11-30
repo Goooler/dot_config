@@ -32,6 +32,10 @@ function show-current-activity
   adb shell "dumpsys activity activities | grep ResumedActivity"
 end
 
+function refresh-android-media
+  adb shell content call --uri content://media/ --method scan_volume --arg external_primary
+end
+
 function check_elf_alignment --description 'Check ELF alignment of shared libraries for 16 KB page size support'
   # usage: check_elf_alignment [path to *.so files|path to *.apk|path to *.apex]
 
